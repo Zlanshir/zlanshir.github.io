@@ -1,7 +1,7 @@
 /* Measures our ads on Meta and TikTok. Nothing is loaded before the visitor may decide.
    Fill in the two pixel numbers and the App Store address below. */
 (function () {
-  var META = '', TIKTOK = '', STORE = '', PT = '';
+  var META = '', TIKTOK = 'DCO4PTRC77UEVIM7TIIG', STORE = '', PT = '';
   var KEY = 'ad-cookies', q = new URLSearchParams(location.search);
 
   /* Which ad did the visitor come from? The App Store counts downloads per campaign name. */
@@ -30,7 +30,8 @@
   function bar(ask) {
     var old = document.getElementById('cookies'); if (old) old.remove();
     var b = document.createElement('div'); b.id = 'cookies'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Cookies');
-    b.innerHTML = '<p>' + (ask ? 'May Meta and TikTok use cookies here, so that we can see which of our ads work?' : 'Meta and TikTok use cookies here, so that we can see which of our ads work.') +
+    var who = [META && 'Meta', TIKTOK && 'TikTok'].filter(Boolean).join(' and '), s = META && TIKTOK ? '' : 's';
+    b.innerHTML = '<p>' + (ask ? 'May ' + who + ' use cookies here, so that we can see which of our ads work?' : who + ' use' + s + ' cookies here, so that we can see which of our ads work.') +
       ' <a href="privacy.html#website">More</a></p><div><button type="button" data-v="no">' + (ask ? 'No' : 'No thanks') + '</button><button type="button" data-v="yes">' + (ask ? 'Yes' : 'OK') + '</button></div>';
     b.addEventListener('click', function (e) {
       var v = e.target.getAttribute && e.target.getAttribute('data-v'); if (!v) return;
