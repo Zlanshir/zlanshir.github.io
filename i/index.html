@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You’re invited! Grumpy Penguins</title>
+<meta name="description" content="A friend invited you. Get the game, type in the code and play 48 hours with endless lives.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can you beat a grumpy penguin?">
+<meta property="og:description" content="Four puzzle games, 1,700 levels, and penguins who just want to be left alone. With an invitation you get 48 hours of endless lives.">
+<meta property="og:image" content="https://zlanshir.github.io/i/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../icon.png">
+<style>
+@font-face{font-family:T;src:url(../title.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:22px 18px calc(22px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 20%,#7cc8ff,#2f6fe4 55%,#1b2f8f);font:17px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:#1d2a5c;text-align:center}
+main{width:min(430px,100%);background:linear-gradient(#fff,#e6f1ff);border:5px solid #ffc83a;border-radius:32px;box-shadow:0 0 0 3px #1b1148,0 16px 34px #0a063080;padding:20px 20px 24px}
+img{width:118px;height:118px;border-radius:27px;box-shadow:0 5px 14px #0a063055}
+h1{font:400 33px/1.1 T,Impact,sans-serif;color:#fff;-webkit-text-stroke:7px #23308f;paint-order:stroke fill;margin:13px 0 6px}
+ol{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+li b{display:block;font-size:18px}
+.code{display:block;margin:8px auto 0;border:3px dashed #2f6fe4;border-radius:18px;background:#fff;font:400 40px/1 T,Impact,sans-serif;letter-spacing:.14em;padding:13px 8px 13px 14px;color:#23408f;user-select:all;-webkit-user-select:all}
+.b{display:block;width:100%;border:0;border-radius:19px;padding:15px 12px 17px;margin-top:9px;font:400 22px/1 T,Impact,sans-serif;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(#a5ee3c,#3f9f0f);box-shadow:inset 0 2px 0 #ffffff8c,0 4px 0 #245f06;-webkit-text-stroke:3px #245f06;paint-order:stroke fill}
+.b.c{background:linear-gradient(#6fc0ff,#1c62d6);box-shadow:inset 0 2px 0 #ffffff8c,0 4px 0 #0d3a8c;-webkit-text-stroke-color:#0d3a8c}
+p.s{font-size:14px;color:#4b5b8f;margin-top:15px}p.s a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<img src="../icon.png" alt="Grumpy Penguins">
+<h1>A friend invited you!</h1>
+<p>Your gift: 48 hours of endless lives, coins and helpers.</p>
+<ol>
+<li id="one"><b>1. Copy the code</b><span class="code" id="code"></span><button class="b c" id="copy">Copy</button></li>
+<li><b id="two">2. Get the game</b><a class="b" href="https://apps.apple.com/app/apple-store/id6852374286?pt=130081038&amp;ct=invite&amp;mt=8">Download free</a></li>
+<li id="three"><b>3. Sign in, tap “Friends” and type in the code</b></li>
+</ol>
+<p class="s">For iPhone with iOS 16 or newer. The gift is for new players.<br><a href="../">More about the game</a> · <a href="../privacy.html">Privacy</a></p>
+</main>
+<script>
+(function(){
+  var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6),$=function(i){return document.getElementById(i)};
+  if(c.length!==6){$('one').remove();$('three').remove();$('two').remove();document.querySelector('h1').textContent='Can you beat a penguin?';document.querySelector('main>p').textContent='Four puzzle games and penguins who just want to be left alone.';return}
+  $('code').textContent=c;$('copy').onclick=function(){var b=this,ok=function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Copy'},1800)};if(navigator.clipboard)navigator.clipboard.writeText(c).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);try{document.execCommand('copy')&&ok()}catch(e){}}};
+})();
+</script>
+</body>
+</html>
