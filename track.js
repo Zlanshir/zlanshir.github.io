@@ -1,7 +1,7 @@
 /* Measures our ads on Meta and TikTok. Nothing is loaded before the visitor may decide.
    Fill in the two pixel numbers and the App Store address below. */
 (function () {
-  var META = '1714903290282308', TIKTOK = 'DCO4PTRC77UEVIM7TIIG', STORE = '', PT = '';
+  var META = '1714903290282308', TIKTOK = 'DCO4PTRC77UEVIM7TIIG', STORE = 'https://apps.apple.com/app/id6852374286', PT = '';
   var KEY = 'ad-cookies', q = new URLSearchParams(location.search);
 
   /* Which ad did the visitor come from? The App Store counts downloads per campaign name. */
